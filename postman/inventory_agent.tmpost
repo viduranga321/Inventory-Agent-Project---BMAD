@@ -1,0 +1,27 @@
+{
+  "info": {
+    "name": "Inventory Assistant Agent Workflow",
+    "description": "Workflow simulation for Inventory Assistant Agent using BMAD method"
+  },
+  "requests": [
+    {
+      "name": "Get Inventory",
+      "method": "GET",
+      "url": "http://127.0.0.1:8000/inventory"
+    },
+    {
+      "name": "Check Item",
+      "method": "GET",
+      "url": "http://127.0.0.1:8000/inventory/check/monitor"
+    },
+    {
+      "name": "Add Item",
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/inventory/add",
+      "body": {
+        "item": "Mouse",
+        "stock": 15
+      }
+    }
+  ]
+}
