@@ -13,10 +13,12 @@ class Item(BaseModel):
     item:str
     stock:int
 
+#get entire inventory
 @app.get("/inventory")
 def get_inventory():
     return inventory
 
+#check stock of specific item
 @app.get("/inventory/check/{item_name}")
 def check_item(item_name:str):
     for item in inventory:
@@ -27,7 +29,7 @@ def check_item(item_name:str):
             }
     return {"message": "Item not found in inventory."}
     
-
+#add new item to inventory
 @app.post("/inventory/add")
 def add_item(new_item:Item):
     inventory.append(new_item.dict())
